@@ -1,10 +1,4 @@
-/**
- * ==============================================================
- *  CMS ADMIN LOGIN – VANILLA JS
- *  Frontend interactions only.  No backend, no localStorage.
- *  Ready for future Supabase authentication.
- * ==============================================================
- */
+import { login, getSession } from "../supabase/auth.js";
 
 /* =============================================
    DOM REFS
@@ -132,24 +126,23 @@ function initFormSubmit() {
       return;
     }
 
-    // --- Simulate login (frontend only) ---
+    // Show loading animation
     setLoading(true);
 
-    // Simulate network delay
-    setTimeout(function () {
-      // Reset loading state
+    (async () => {
+      const result = await login(DOM.email.value.trim(), DOM.password.value);
+
+      // Stop loading
       setLoading(false);
 
-      // Show a success message (frontend only)
-      // In a real app, this would redirect or handle auth.
-      alert("✅ Login successful! (Demo — no backend connected)");
+      if (!result.success) {
+        setError(DOM.password, DOM.passwordError, result.message);
+        return;
+      }
 
-      // Optionally: reset form
-      // DOM.form.reset();
-      // clearErrors();
-
-      // In future: window.location.href = '/dashboard';
-    }, 1800);
+      // Login successful
+      window.location.href = "admin.html";
+    })();
   });
 }
 
@@ -195,14 +188,25 @@ function initRememberMe() {
 /* =============================================
    INITIALIZATION
    ============================================= */
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
+  // Check if the user already has an active session
+  const session = await getSession();
+
+  console.log("Session:", session);
+
+  if (session) {
+    window.location.replace("admin.html");
+    return;
+  }
+
+  // Initialize login page
   initTogglePassword();
   initFormSubmit();
   initKeyboardShortcuts();
   initLiveErrorClearing();
   initRememberMe();
 
-  console.log("✅ CMS Login page initialized (frontend only).");
+  console.log("✅ CMS Login page initialized.");
 });
 
 /* =============================================

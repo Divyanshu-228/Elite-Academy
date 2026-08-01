@@ -1,10 +1,4 @@
-/**
- * =========================================================
- *  ELITE ACADEMY – CMS‑FIRST VANILLA JS
- *  All content comes from fetch functions (placeholders).
- *  Swap fetch implementations with Supabase calls later.
- * =========================================================
- */
+import { supabase } from "./supabase/config.js";
 
 /* =============================================
    DOM REFS (containers)
@@ -797,6 +791,20 @@ async function fetchGallery() {
       id: 4,
       type: "image",
       image: "images/gallery/image4.jpg",
+      caption: "Student activities",
+      status: "published",
+    },
+    {
+      id: 5,
+      type: "image",
+      image: "images/gallery/image5.jpg",
+      caption: "Student activities",
+      status: "published",
+    },
+    {
+      id: 6,
+      type: "image",
+      image: "images/gallery/image6.jpg",
       caption: "Student activities",
       status: "published",
     },

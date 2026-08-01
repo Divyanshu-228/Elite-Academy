@@ -1,9 +1,5 @@
-/**
- * ==============================================
- *  ADMIN DASHBOARD – COMPLETE CMS
- *  All modules implemented with temporary arrays.
- * ==============================================
- */
+import { requireAuth } from "../supabase/auth.js";
+await requireAuth();
 
 // =============================================
 //  NAVIGATION
@@ -1862,8 +1858,21 @@ function renderAll() {
 // =============================================
 //  INITIALIZATION
 // =============================================
-document.addEventListener("DOMContentLoaded", function () {
-  renderAll();
-  navigateTo("dashboard");
-  console.log("✅ CMS fully initialized.");
+document.addEventListener("DOMContentLoaded", async function () {
+  // Check if user is already logged in
+  const session = await getSession();
+
+  if (session) {
+    window.location.href = "admin.html";
+    return;
+  }
+
+  // Initialize login page
+  initTogglePassword();
+  initFormSubmit();
+  initKeyboardShortcuts();
+  initLiveErrorClearing();
+  initRememberMe();
+
+  console.log("✅ CMS Login page initialized.");
 });
